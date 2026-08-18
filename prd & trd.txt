@@ -1,0 +1,191 @@
+Reading the project's entry file to understand functionality so I can produce a focused Product Requirements Document (PRD) and Technical Requirements Document (TRD). Viewing run.py now.
+
+Read 
+Completed with input: {
+  "path": "C:\\Users\\Student\\Bhavani_Agro_POS\\run.py"
+}
+
+Listing repository files to gather context (app structure, modules, dependencies) so PRD/TRD reflect actual project features. Running a quick file glob for the repo root.
+
+Found files matching `**/*`
+
+Read 
+Completed with input: {
+  "path": "C:\\Users\\Student\\Bhavani_Agro_POS\\requirements.txt"
+}
+
+Below are a Product Requirements Document (PRD) and a matching Technical Requirements Document (TRD) for the Bhavani_Agro_POS project based on the repository contents (quick references: entry point `run.py` and dependencies in `requirements.txt`). If you want these as separate files (markdown, docx) or want me to open other specific source files and extract more details, say which format and I'll generate them and add to the repo.
+
+PRODUCT REQUIREMENTS DOCUMENT (PRD)
+1) Project summary
+- Name: Bhavani Agro POS
+- Purpose: A small-to-medium retail point-of-sale (POS) web application tailored for agro / grocery stores to manage products, suppliers, customers, purchases, inventory, sales/billing, reports, and basic settings via a browser UI.
+- Users / Stakeholders:
+  - Store cashier / store manager (primary users)
+  - Inventory manager
+  - Business owner / admin (reports, settings)
+  - Developer / IT for deployment & maintenance
+
+2) Goals and success metrics
+- Provide a reliable, simple-to-use web POS for processing sales and printing/viewing bills.
+- Maintain accurate inventory counts after purchases and sales.
+- Record suppliers, customers, and purchase histories.
+- Generate basic sales and inventory reports.
+- Success metrics:
+  - Can process a sale (checkout + receipt) within 90 seconds for a new user after training.
+  - Inventory counts remain consistent after 1000 transactions.
+  - Daily sales report available and correct for sample day data in test.
+
+3) Target platforms and users
+- Platform: Web app served from a small server or local machine (desktop/tablet in store network).
+- Browser support: modern Chromium-based browsers and Firefox.
+- Offline mode: not supported in current scope (optional future enhancement).
+
+4) Key features (functional)
+- Authentication:
+  - Login / registration UI (templates present under app/templates/auth/) with session-based login via Flask-Login.
+- Dashboard:
+  - Summary of sales, pending actions, quick links.
+- Product management:
+  - Add/edit/list products (UI + forms).
+- Suppliers:
+  - Add/edit/list suppliers.
+- Customers:
+  - Add/edit/list customers.
+- Inventory:
+  - View inventory list, manage stock levels, reflect stock changes from purchase and sale flows.
+- Purchases:
+  - Record purchase orders and update inventory.
+- Sales / Billing:
+  - Create sales, billing interface (POS-like), sales history, sale details.
+- Reports:
+  - Reports dashboard (sales summary, inventory alerts).
+- Settings:
+  - Small settings page for app-level configuration (currency, store details).
+- Data persistence:
+  - SQLite by default (instance/bhavani_agro_pos.sqlite3) via Flask-SQLAlchemy (present in repo).
+- Static assets:
+  - Front-end JS/CSS for each module (app/static/* — billing.js, products.js, etc.)
+- Internationalization/currency:
+  - Basic currency formatting in templates (not a full i18n system).
+
+5) User stories (examples)
+- As a cashier, I can login and open the billing screen so I can create a sale.
+- As a manager, I can add new products and set opening stock so inventory is tracked.
+- As a purchaser, I can record supplier purchases that increase stock and show purchase history.
+- As an owner, I can view daily sales and inventory levels in the reports screen.
+
+6) Non-functional requirements
+- Availability: App should be available during business hours; single-server availability is acceptable.
+- Performance: Page loads within 2 seconds on local network for core flows (billing, product list).
+- Security:
+  - Passwords hashed (Flask-Login + appropriate hashing).
+  - Basic protection against CSRF (Flask-WTF forms).
+- Scalability: For initial scope, single SQLite DB is acceptable; design should allow migration to PostgreSQL for higher scale.
+- Maintainability: Clear modular structure (blueprints per feature) and documented requirements to ease future work.
+
+7) Acceptance criteria
+- User can login and access the dashboard.
+- Can create a product, view it in product list, and add stock via a purchase; inventory reflects the change.
+- Can create a sale and the sale appears in sales history with correct totals and inventory decremented.
+- Reports page loads and displays summarized sales entries for a selected range.
+- No unhandled server exceptions in normal flows.
+
+8) Out-of-scope (for MVP)
+- Multi-store/multi-currency, offline sync, integrated card payments, complex tax rules, or POS hardware integrations.
+
+TECHNICAL REQUIREMENTS DOCUMENT (TRD)
+1) High-level architecture
+- Web application using Flask (Blueprint structure) serving HTML templates (Jinja2) + static JS/CSS.
+- Persistence via SQLAlchemy ORM with SQLite default backend (file: instance/bhavani_agro_pos.sqlite3).
+- Authentication via Flask-Login; form handling via Flask-WTF/WTForms.
+- Frontend: Vanilla JS front-end modules (app/static/js/*) for each area (billing, products, inventory, etc.) and CSS in app/static/css/* for UI.
+- Entry point: `run.py` which calls app factory create_app() in app package.
+
+2) Tech stack & dependencies
+- Python 3.11+ recommended (repo appears to use Python 3.14 artifacts; ensure interpreter compatibility).
+- Core packages: Flask, Flask-Login, Flask-Migrate, Flask-SQLAlchemy, Flask-WTF, WTForms, python-dotenv, SQLAlchemy, Jinja2, Werkzeug. (See `requirements.txt`)
+- Database: SQLite for development; recommended production target PostgreSQL or MariaDB.
+- Optional: Git for version control; deployment via gunicorn + Nginx or Windows hosting + WSGI.
+
+3) Data model (high-level)
+- Tables (expected based on features, adjust to actual models in app/):
+  - User: id, username/email, hashed_password, role (admin/cashier), created_at.
+  - Product: id, sku/code, name, category, unit_price, cost_price, stock_qty, reorder_level.
+  - Supplier: id, name, contact, address.
+  - Customer: id, name, contact, address.
+  - Purchase: id, supplier_id, date, total, purchase_lines.
+  - PurchaseLine: id, purchase_id, product_id, quantity, unit_cost, subtotal.
+  - Sale: id, customer_id (optional), date, total, sale_lines, payment_method.
+  - SaleLine: id, sale_id, product_id, quantity, unit_price, subtotal.
+  - Settings: key, value (for store meta).
+- Note: implement foreign keys and indices on date and product_id for reporting performance.
+
+4) API and internal endpoints (examples)
+- Web routes (Blueprints):
+  - /auth/login, /auth/register, /auth/logout
+  - /dashboard
+  - /products, /products/add, /products/edit/<id>
+  - /suppliers, /suppliers/add, /suppliers/edit/<id>
+  - /customers, /customers/add, /customers/edit/<id>
+  - /inventory, /inventory/list
+  - /purchases/new, /purchases/history
+  - /sales/billing, /sales/history, /sales/<id>
+  - /reports
+  - /settings
+- JSON endpoints (for frontend JS) — e.g., /api/products (GET, POST), /api/cart/price-check — define and secure with CSRF tokens or token auth for future API use.
+
+5) Security & data protection
+- Password hashing: use Werkzug/Passlib recommended hashing (bcrypt or argon2). Ensure current user model uses secure hashing.
+- Session management: Flask-Login with secure session cookies (set SESSION_COOKIE_SECURE in production).
+- CSRF: Ensure Flask-WTF CSRF protection is enabled for forms.
+- Input validation: WTForms validations on forms; server-side checks for quantities/prices.
+- Database backups: scheduled exports of SQLite or migration to server DB with backup strategy.
+- Access control: role-based access (admin vs cashier). Protect routes with appropriate decorators.
+
+6) Deployment & environment
+- Development: run with `run.py` using app.run(debug=True). Use .env for config via python-dotenv.
+- Production:
+  - Option A (Linux): gunicorn wsgi:app + Nginx reverse proxy; environment variables for config; use PostgreSQL.
+  - Option B (Windows): use a WSGI container that works on Windows or Dockerize the app and run via container.
+- Config: Use an app factory with configuration classes (development/production/testing) and environment variables for DB_URI, SECRET_KEY.
+- Migrations: Flask-Migrate / Alembic for schema changes. Maintain migration scripts.
+
+7) Testing & validation
+- Unit tests: Add tests for model behavior (stock updates), auth flows, and key routes.
+- Integration tests: End-to-end tests for completing a purchase and a sale, ensuring inventory updates.
+- Manual validation: Acceptance tests per PRD acceptance criteria.
+- Linting: Use flake8/black if added to repo; not required now.
+
+8) Implementation plan (milestones & tasks)
+- Milestone 1 — Stabilize & document (1 week)
+  - Verify app factory and config (create documentation README of run steps).
+  - Confirm DB models and add README for development setup.
+- Milestone 2 — Core flows & tests (2 weeks)
+  - Add/verify unit tests for inventory, sales, and purchase flows.
+  - Harden authentication and form validation.
+- Milestone 3 — Deployment & backup (1 week)
+  - Dockerfile + docker-compose for simple deployment, or gunicorn/Nginx setup docs.
+  - Backup script for DB.
+- Milestone 4 — Reporting & polish (1 week)
+  - Improve reports, add CSV export, and UI improvements.
+
+9) Observations & suggested improvements (based on repo scan)
+- The repo already contains templates and static assets for the named modules — structure uses Flask Blueprints (good).
+- SQLite instance file exists in instance/ — okay for dev, plan DB migration for production.
+- Current run configuration runs with debug=True in `run.py`; ensure replacing with production-safe settings in production deployment.
+- Add explicit README section describing how to run the app, create admin user, and run migrations.
+- Add automated tests and continuous integration (GitHub Actions) as next step.
+- Consider adding API endpoints with token auth if remote POS terminals or mobile apps will interact.
+
+10) Acceptance tests (technical)
+- Automated test that:
+  - creates product A with stock 10,
+  - creates a purchase adding +5 units,
+  - creates a sale of 3 units,
+  - verifies final stock = 12.
+- Tests for login/logout, role restrictions on settings routes, and CSRF token presence on forms.
+
+If you'd like:
+- I can produce these PRD and TRD documents as markdown files and commit them to the repo (e.g., PRD.md and TRD.md). Should I create and commit those files now?
+- Or refine sections (e.g., complete data model by reading the model files and producing an ERD). If yes, allow me to inspect the specific model files (point me to app/models or similar) and I will extract the exact schema.
