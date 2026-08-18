@@ -1,0 +1,46 @@
+{% extends 'base/base.html' %}
+
+{% block title %}Login | {{ app_name }}{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/login.css') }}">
+{% endblock %}
+
+{% block body %}
+<div class="login-wrapper">
+    <div class="login-card">
+        <div class="login-card__brand">
+            <div class="brand-logo">BA</div>
+            <div>
+                <h2>Bhavani Agro POS</h2>
+                <p>Modern offline retail management</p>
+            </div>
+        </div>
+
+        <form method="post" class="login-form">
+            {{ form.hidden_tag() }}
+            <div class="form-group">
+                {{ form.username.label(class='form-label') }}
+                {{ form.username(class='form-control') }}
+            </div>
+            <div class="form-group">
+                {{ form.password.label(class='form-label') }}
+                {{ form.password(class='form-control') }}
+            </div>
+            <button type="submit" class="btn btn-primary btn-block">{{ form.submit.label.text }}</button>
+        </form>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }} mt-3">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/login.js') }}"></script>
+{% endblock %}

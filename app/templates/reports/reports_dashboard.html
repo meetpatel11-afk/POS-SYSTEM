@@ -1,0 +1,352 @@
+{% extends 'base/base.html' %}
+
+{% block title %}Reports | {{ app_name }}{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+{% endblock %}
+
+{% block body %}
+<div class="app-shell">
+    <aside class="sidebar">
+        <div class="sidebar__header">
+            <div class="brand-mark">Bhavani Seeds</div>
+            <div>
+                <h5>Bhavani Agro</h5>
+                <p>Point of Sale</p>
+            </div>
+        </div>
+
+        <nav class="sidebar__nav">
+            <a href="{{ url_for('dashboard.index') }}" class="nav-link"><i class="bi bi-speedometer2"></i> Dashboard</a>
+            <a href="{{ url_for('inventory.inventory_index') }}" class="nav-link"><i class="bi bi-box-seam"></i> Inventory</a>
+            <a href="{{ url_for('products.products_index') }}" class="nav-link"><i class="bi bi-tags"></i> Products</a>
+            <a href="{{ url_for('sales.sales_index') }}" class="nav-link"><i class="bi bi-receipt"></i> Sales</a>
+            <a href="{{ url_for('purchase.purchase_history') }}" class="nav-link"><i class="bi bi-clipboard-data"></i> Purchases</a>
+            <a href="{{ url_for('reports.reports_index') }}" class="nav-link active"><i class="bi bi-graph-up"></i> Reports</a>
+            <a href="{{ url_for('customers.customers_index') }}" class="nav-link"><i class="bi bi-people"></i> Customers</a>
+            <a href="{{ url_for('settings.settings_index') }}" class="nav-link"><i class="bi bi-gear"></i> Settings</a>
+        </nav>
+
+        <div class="sidebar__footer">
+            <div class="user-chip">
+                <i class="bi bi-person-circle"></i>
+                <span>{{ user.full_name }}</span>
+            </div>
+            <a href="{{ url_for('auth.logout') }}" class="btn btn-outline-light btn-sm">Logout</a>
+        </div>
+    </aside>
+
+    <main class="main-panel">
+        <header class="topbar">
+            <div>
+                <h4>Reports Dashboard</h4>
+                <p>Review high-level sales, purchase, and profit figures.</p>
+            </div>
+            <div class="topbar__actions">
+                <button class="btn btn-outline-secondary" id="themeToggle"><i class="bi bi-moon-stars"></i> Theme</button>
+            </div>
+        </header>
+
+        <section class="dashboard-grid mt-4">
+            <div class="stat-card gradient-green">
+                <div class="stat-card__icon"><i class="bi bi-currency-rupee"></i></div>
+                <div>
+                    <p>Total Revenue</p>
+                    <h3>₹ {{ '%.2f'|format(summary.sales_total) }}</h3>
+                </div>
+            </div>
+            <div class="stat-card gradient-blue">
+                <div class="stat-card__icon"><i class="bi bi-calendar-day"></i></div>
+                <div>
+                    <p>Today's Sales</p>
+                    <h3>₹ {{ '%.2f'|format(summary.today_sales) }}</h3>
+                </div>
+            </div>
+            <div class="stat-card gradient-purple">
+                <div class="stat-card__icon"><i class="bi bi-calendar-week"></i></div>
+                <div>
+                    <p>Monthly Sales</p>
+                    <h3 id="monthlySalesValue">₹ {{ '%.2f'|format(summary.monthly_sales) }}</h3>
+                </div>
+            </div>
+            <div class="stat-card gradient-orange">
+                <div class="stat-card__icon"><i class="bi bi-calendar-check"></i></div>
+                <div>
+                    <p>Yearly Sales</p>
+                    <h3 id="yearlySalesValue">₹ {{ '%.2f'|format(summary.yearly_sales) }}</h3>
+                </div>
+            </div>
+        </section>
+
+        <section class="content-grid mt-4">
+            <div class="panel-card">
+                <div class="panel-card__header report-card-header">
+                    <div>
+                        <h5>Daily Sales Trend</h5>
+                        <p class="report-subtitle">Last 30 days revenue</p>
+                    </div>
+                    <select id="dailyRange" class="form-select report-select">
+                        <option value="7">Last 7 days</option>
+                        <option value="14">Last 14 days</option>
+                        <option value="30" selected>Last 30 days</option>
+                    </select>
+                </div>
+                <div class="chart-card p-4">
+                    <canvas id="dailySalesChart"></canvas>
+                </div>
+            </div>
+
+            <div class="panel-card">
+                <div class="panel-card__header report-card-header">
+                    <div>
+                        <h5>Monthly Revenue Trend</h5>
+                        <p class="report-subtitle">Choose a sliding 3/6/12 month view</p>
+                    </div>
+                    <select id="monthlyRange" class="form-select report-select">
+                        <option value="12" selected>Last 12 months</option>
+                        <option value="6">Last 6 months</option>
+                        <option value="3">Last 3 months</option>
+                    </select>
+                </div>
+                <div class="chart-card p-4 monthly-chart-card">
+                    <canvas id="monthlySalesChart"></canvas>
+                </div>
+            </div>
+
+            <div class="panel-card">
+                <div class="panel-card__header report-card-header">
+                    <div>
+                        <h5>Yearly Revenue Trend</h5>
+                        <p class="report-subtitle">Choose a 5/10/15 year summary</p>
+                    </div>
+                    <select id="yearlyRange" class="form-select report-select">
+                        <option value="5">Last 5 years</option>
+                        <option value="10" selected>Last 10 years</option>
+                        <option value="15">Last 15 years</option>
+                    </select>
+                </div>
+                <div class="chart-card p-4">
+                    <canvas id="yearlySalesChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <section class="content-grid mt-4">
+            <div class="panel-card">
+                <div class="panel-card__header">
+                    <h5>Recent Sales</h5>
+                </div>
+                <div class="table-responsive">
+                    <table class="table modern-table">
+                        <thead>
+                            <tr>
+                                <th>Invoice</th>
+                                <th>Total</th>
+                                <th>Date</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for sale in sales %}
+                            <tr>
+                                <td>{{ sale.invoice_number }}</td>
+                                <td>₹ {{ '%.2f'|format(sale.total_amount) }}</td>
+                                <td>{{ sale.created_at.strftime('%Y-%m-%d') }}</td>
+                            </tr>
+                            {% else %}
+                            <tr>
+                                <td colspan="3" class="text-center">No sales found.</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="panel-card">
+                <div class="panel-card__header">
+                    <h5>Recent Purchases</h5>
+                </div>
+                <div class="table-responsive">
+                    <table class="table modern-table">
+                        <thead>
+                            <tr>
+                                <th>Order</th>
+                                <th>Total</th>
+                                <th>Date</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for purchase in purchases %}
+                            <tr>
+                                <td>{{ purchase.order_number }}</td>
+                                <td>₹ {{ '%.2f'|format(purchase.total_amount) }}</td>
+                                <td>{{ purchase.created_at.strftime('%Y-%m-%d') }}</td>
+                            </tr>
+                            {% else %}
+                            <tr>
+                                <td colspan="3" class="text-center">No purchases found.</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    const rawDailyLabels = {{ sales_by_day.labels | tojson }};
+    let dailyLabels = formatDailyLabels(rawDailyLabels);
+    let dailyTotals = {{ sales_by_day.totals | tojson }};
+    let monthlyLabels = {{ sales_by_month.labels | tojson }};
+    let monthlyTotals = {{ sales_by_month.totals | tojson }};
+    let yearlyLabels = {{ sales_by_year.labels | tojson }};
+    let yearlyTotals = {{ sales_by_year.totals | tojson }};
+
+    function formatDailyLabels(dateLabels) {
+        if (!dateLabels || !dateLabels.length) {
+            return [];
+        }
+        const today = new Date(dateLabels[dateLabels.length - 1]);
+        return dateLabels.map((dateStr) => {
+            const date = new Date(dateStr);
+            const diff = Math.round((today - date) / (1000 * 60 * 60 * 24));
+            if (diff === 0) return 'Today';
+            if (diff === 1) return 'Yesterday';
+            if (diff === 2) return 'Previous day';
+            return `${diff} days ago`;
+        });
+    }
+
+    function createChart(canvasId, labels, data, label, color, type = 'line') {
+        const ctx = document.getElementById(canvasId).getContext('2d');
+        return new Chart(ctx, {
+            type,
+            data: {
+                labels,
+                datasets: [{
+                    label,
+                    data,
+                    borderColor: color,
+                    backgroundColor: color + '33',
+                    fill: type === 'line',
+                    tension: 0.4,
+                    pointRadius: type === 'line' ? 4 : 0,
+                    pointHoverRadius: type === 'line' ? 6 : 0,
+                }],
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: { display: false },
+                    tooltip: {
+                        callbacks: {
+                            label: context => `₹ ${Number(context.parsed.y).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`,
+                        },
+                    },
+                },
+                scales: {
+                    x: {
+                        ticks: {
+                            autoSkip: true,
+                            maxRotation: 0,
+                            callback: value => labels[value],
+                        },
+                        grid: { display: false },
+                    },
+                    y: {
+                        beginAtZero: true,
+                        ticks: {
+                            callback: value => '₹ ' + value.toLocaleString(undefined, { maximumFractionDigits: 0 }),
+                        },
+                    },
+                },
+            },
+        });
+    }
+
+    const dailyChart = createChart('dailySalesChart', dailyLabels, dailyTotals, 'Daily Sales', '#4CAF50');
+    const yearlyChart = createChart('yearlySalesChart', yearlyLabels, yearlyTotals, 'Yearly Revenue', '#9C27B0');
+
+    const monthlyCtx = document.getElementById('monthlySalesChart').getContext('2d');
+    const monthlyChart = new Chart(monthlyCtx, {
+        type: 'bar',
+        data: {
+            labels: monthlyLabels,
+            datasets: [{
+                label: 'Monthly Revenue',
+                data: monthlyTotals,
+                borderColor: '#2196F3',
+                backgroundColor: '#2196F3cc',
+                borderWidth: 1,
+                borderRadius: 6,
+                maxBarThickness: 32,
+            }],
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: { display: false },
+                tooltip: {
+                    callbacks: {
+                        label: context => `₹ ${context.parsed.y.toFixed(2)}`,
+                    },
+                },
+            },
+            scales: {
+                x: {
+                    grid: { display: false },
+                },
+                y: {
+                    beginAtZero: true,
+                    ticks: {
+                        callback: value => '₹ ' + value.toFixed(0),
+                    },
+                },
+            },
+        },
+    });
+
+    function updateChart(chart, labels, data) {
+        chart.data.labels = labels;
+        chart.data.datasets[0].data = data;
+        chart.update();
+    }
+
+    document.getElementById('dailyRange').addEventListener('change', function() {
+        const days = Number(this.value);
+        const labels = formatDailyLabels(rawDailyLabels.slice(-days));
+        const totalSlice = dailyTotals.slice(-days);
+        updateChart(dailyChart, labels, totalSlice);
+    });
+
+    document.getElementById('monthlyRange').addEventListener('change', function() {
+        const months = Number(this.value);
+        const monthSlice = monthlyLabels.slice(-months);
+        const totalSlice = monthlyTotals.slice(-months);
+        updateChart(monthlyChart, monthSlice, totalSlice);
+    });
+
+    document.getElementById('monthlyRange').addEventListener('change', function() {
+        const months = Number(this.value);
+        const monthSlice = monthlyLabels.slice(-months);
+        const totalSlice = monthlyTotals.slice(-months);
+        updateChart(monthlyChart, monthSlice, totalSlice);
+        document.getElementById('monthlySalesValue').textContent = `₹ ${totalSlice.reduce((sum, value) => sum + Number(value), 0).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+    });
+
+    document.getElementById('yearlyRange').addEventListener('change', function() {
+        const years = Number(this.value);
+        const yearSlice = yearlyLabels.slice(-years);
+        const totalSlice = yearlyTotals.slice(-years);
+        updateChart(yearlyChart, yearSlice, totalSlice);
+        document.getElementById('yearlySalesValue').textContent = `₹ ${totalSlice.reduce((sum, value) => sum + Number(value), 0).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+    });
+</script>
+{% endblock %}

@@ -1,0 +1,65 @@
+{% extends 'base/base.html' %}
+
+{% block title %}Settings | {{ app_name }}{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/forms.css') }}">
+{% endblock %}
+
+{% block body %}
+<div class="app-shell">
+    <aside class="sidebar">
+        <div class="sidebar__header">
+            <div class="brand-mark">Bhavani Seeds</div>
+            <div>
+                <h5>Bhavani Agro</h5>
+                <p>Point of Sale</p>
+            </div>
+        </div>
+
+        <nav class="sidebar__nav">
+            <a href="{{ url_for('dashboard.index') }}" class="nav-link"><i class="bi bi-speedometer2"></i> Dashboard</a>
+            <a href="{{ url_for('settings.settings_index') }}" class="nav-link active"><i class="bi bi-gear"></i> Settings</a>
+            <a href="{{ url_for('sales.sales_index') }}" class="nav-link"><i class="bi bi-receipt"></i> Sales</a>
+            <a href="{{ url_for('purchase.purchase_history') }}" class="nav-link"><i class="bi bi-clipboard-data"></i> Purchases</a>
+        </nav>
+
+        <div class="sidebar__footer">
+            <div class="user-chip">
+                <i class="bi bi-person-circle"></i>
+                <span>{{ user.full_name }}</span>
+            </div>
+            <a href="{{ url_for('auth.logout') }}" class="btn btn-outline-light btn-sm">Logout</a>
+        </div>
+    </aside>
+
+    <main class="main-panel">
+        <header class="topbar">
+            <div>
+                <h4>Account Settings</h4>
+                <p>Update profile information for the current user.</p>
+            </div>
+            <div class="topbar__actions">
+                <button class="btn btn-outline-secondary" id="themeToggle"><i class="bi bi-moon-stars"></i> Theme</button>
+            </div>
+        </header>
+
+        <section class="panel-card mt-4">
+            <div class="panel-card__header">
+                <h5>Profile</h5>
+            </div>
+            <form method="post" class="settings-form p-4">
+                <div class="form-group">
+                    <label class="form-label">Full Name</label>
+                    <input type="text" name="full_name" class="form-control" value="{{ user.full_name }}">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Email</label>
+                    <input type="email" name="email" class="form-control" value="{{ user.email }}">
+                </div>
+                <button type="submit" class="btn btn-primary">Save Changes</button>
+            </form>
+        </section>
+    </main>
+</div>
+{% endblock %}

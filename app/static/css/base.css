@@ -1,0 +1,33 @@
+:root {
+    --bg: #f4f7fb;
+    --surface: #ffffff;
+    --text: #1f2937;
+    --muted: #6b7280;
+    --primary: #2563eb;
+    --danger: #ef4444;
+    --success: #10b981;
+    --warning: #f59e0b;
+    --shadow: 0 20px 45px rgba(15, 23, 42, 0.08);
+}
+
+* { box-sizing: border-box; }
+body {
+    margin: 0;
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+}
+a { text-decoration: none; }
+
+.theme-dark {
+    --bg: #0f172a;
+    --surface: #111827;
+    --text: #f9fafb;
+    --muted: #94a3b8;
+    --primary: #60a5fa;
+    --shadow: 0 20px 45px rgba(2, 6, 23, 0.4);
+}
+
+.app-shell { display: flex; min-height: 100vh; }
+.main-panel { flex: 1; padding: 24px; background: linear-gradient(145deg, rgba(255,255,255,0.4), rgba(243,244,246,0.8)); }
+.theme-dark .main-panel { background: linear-gradient(145deg, rgba(15,23,42,0.95), rgba(30,41,59,0.9)); }

@@ -1,0 +1,97 @@
+{% extends 'base/base.html' %}
+
+{% block title %}Suppliers | {{ app_name }}{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/suppliers.css') }}">
+{% endblock %}
+
+{% block body %}
+<div class="app-shell">
+    <aside class="sidebar">
+        <div class="sidebar__header">
+            <div class="brand-mark">Bhavani Seeds</div>
+            <div>
+                <h5>Bhavani Agro</h5>
+                <p>Point of Sale</p>
+            </div>
+        </div>
+
+        <div class="sidebar__search">
+            <i class="bi bi-search"></i>
+            <input type="text" placeholder="Search suppliers">
+        </div>
+
+        <nav class="sidebar__nav">
+            <a href="{{ url_for('dashboard.index') }}" class="nav-link"><i class="bi bi-speedometer2"></i> Dashboard</a>
+            <a href="{{ url_for('suppliers.suppliers_index') }}" class="nav-link active"><i class="bi bi-truck"></i> Suppliers</a>
+            <a href="{{ url_for('products.products_index') }}" class="nav-link"><i class="bi bi-box2"></i> Products</a>
+            <a href="#" class="nav-link"><i class="bi bi-cart3"></i> Sales</a>
+        </nav>
+
+        <div class="sidebar__footer">
+            <div class="user-chip">
+                <i class="bi bi-person-circle"></i>
+                <span>{{ user.full_name }}</span>
+            </div>
+            <a href="{{ url_for('auth.logout') }}" class="btn btn-outline-light btn-sm">Logout</a>
+        </div>
+    </aside>
+
+    <main class="main-panel">
+        <header class="topbar">
+            <div>
+                <h4>Suppliers</h4>
+                <p>Manage supplier details, GST, and payment terms.</p>
+            </div>
+            <div class="topbar__actions">
+                <button class="btn btn-outline-secondary" id="themeToggle"><i class="bi bi-moon-stars"></i> Theme</button>
+                <a href="{{ url_for('suppliers.suppliers_add') }}" class="btn btn-primary"><i class="bi bi-plus-circle"></i> Add Supplier</a>
+            </div>
+        </header>
+
+        <section class="panel-card mt-4">
+            <div class="panel-card__header">
+                <h5>Supplier Directory</h5>
+                <button class="btn btn-outline-secondary btn-sm">Export</button>
+            </div>
+            <div class="table-responsive">
+                <table class="table modern-table">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Company</th>
+                            <th>Phone</th>
+                            <th>Email</th>
+                            <th>GST</th>
+                            <th>Credit Terms</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for supplier in suppliers %}
+                        <tr>
+                            <td>{{ supplier.name }}</td>
+                            <td>{{ supplier.company or 'Independent' }}</td>
+                            <td>{{ supplier.phone }}</td>
+                            <td>{{ supplier.email or '-' }}</td>
+                            <td>{{ supplier.gst_number or '-' }}</td>
+                            <td>{{ supplier.credit_terms or '-' }}</td>
+                            <td><a href="{{ url_for('suppliers.suppliers_edit', supplier_id=supplier.id) }}" class="btn btn-sm btn-outline-secondary">Edit</a></td>
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td colspan="7" class="text-center">No suppliers available yet.</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/suppliers.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,23 @@
+.sidebar {
+    width: 280px;
+    background: linear-gradient(180deg, #0f172a 0%, #111827 100%);
+    color: white;
+    padding: 24px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    transition: width 0.3s ease;
+}
+.sidebar__header { display: flex; align-items: center; gap: 12px; }
+.brand-mark {
+    min-width: 120px; height: 44px; display: grid; place-items: center;
+    border-radius: 12px; background: linear-gradient(135deg, #22c55e, #2563eb);
+    font-weight: 700; font-size: 0.85rem; white-space: nowrap; padding: 0 12px;
+}
+.sidebar__search { display: flex; align-items: center; gap: 8px; background: rgba(255,255,255,0.10); padding: 10px 12px; border-radius: 10px; }
+.sidebar__search input { background: transparent; border: 0; color: white; width: 100%; outline: none; }
+.sidebar__nav { display: flex; flex-direction: column; gap: 6px; }
+.nav-link { color: #cbd5e1; padding: 10px 12px; border-radius: 10px; display: flex; align-items: center; gap: 10px; transition: all 0.2s ease; }
+.nav-link:hover, .nav-link.active { background: rgba(255,255,255,0.14); color: white; }
+.sidebar__footer { margin-top: auto; }
+.user-chip { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }

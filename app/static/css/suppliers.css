@@ -1,0 +1,20 @@
+.supplier-form .form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.supplier-form .full-width {
+    grid-column: 1 / -1;
+}
+
+.supplier-form .form-actions {
+    display: flex;
+    gap: 10px;
+}
+
+@media (max-width: 720px) {
+    .supplier-form .form-grid {
+        grid-template-columns: 1fr;
+    }
+}

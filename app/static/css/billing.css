@@ -1,0 +1,22 @@
+.billing-shell { display: grid; grid-template-columns: 360px 1fr; gap: 18px; }
+
+.billing-sidebar { background: var(--surface); border-radius: 20px; padding: 20px; box-shadow: var(--shadow); }
+
+.billing-main { background: var(--surface); border-radius: 20px; padding: 20px; box-shadow: var(--shadow); }
+
+.billing-table { margin-bottom: 24px; }
+
+.products-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+
+.product-card { background: #f8fafc; border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+
+.product-price { font-weight: 700; }
+
+@media (max-width: 980px) {
+    .billing-shell { grid-template-columns: 1fr; }
+    .products-grid { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 720px) {
+    .products-grid { grid-template-columns: 1fr; }
+}

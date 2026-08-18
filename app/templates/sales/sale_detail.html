@@ -1,0 +1,94 @@
+{% extends 'base/base.html' %}
+
+{% block title %}Invoice {{ sale.invoice_number }} | {{ app_name }}{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/sales.css') }}">
+{% endblock %}
+
+{% block body %}
+<div class="app-shell">
+    <aside class="sidebar">
+        <div class="sidebar__header">
+            <div class="brand-mark">Bhavani Seeds</div>
+            <div>
+                <h5>Bhavani Agro</h5>
+                <p>Point of Sale</p>
+            </div>
+        </div>
+
+        <nav class="sidebar__nav">
+            <a href="{{ url_for('dashboard.index') }}" class="nav-link"><i class="bi bi-speedometer2"></i> Dashboard</a>
+            <a href="{{ url_for('sales.billing') }}" class="nav-link"><i class="bi bi-cash-stack"></i> Billing</a>
+            <a href="{{ url_for('sales.sales_index') }}" class="nav-link active"><i class="bi bi-receipt"></i> Sales History</a>
+        </nav>
+
+        <div class="sidebar__footer">
+            <div class="user-chip">
+                <i class="bi bi-person-circle"></i>
+                <span>{{ user.full_name }}</span>
+            </div>
+            <a href="{{ url_for('auth.logout') }}" class="btn btn-outline-light btn-sm">Logout</a>
+        </div>
+    </aside>
+
+    <main class="main-panel">
+        <header class="topbar">
+            <div>
+                <h4>Invoice {{ sale.invoice_number }}</h4>
+                <p>Detailed view of the completed sale.</p>
+            </div>
+            <div class="topbar__actions">
+                <button class="btn btn-outline-secondary" id="themeToggle"><i class="bi bi-moon-stars"></i> Theme</button>
+            </div>
+        </header>
+
+        <section class="panel-card mt-4">
+            <div class="panel-card__header">
+                <h5>Invoice summary</h5>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <div class="panel-card p-4">
+                        <p><strong>Invoice</strong> {{ sale.invoice_number }}</p>
+                        <p><strong>Date</strong> {{ sale.created_at.strftime('%Y-%m-%d %H:%M') }}</p>
+                        <p><strong>Customer</strong> {{ sale.customer.name if sale.customer else sale.customer_name or 'Walk-in' }}</p>
+                        <p><strong>Payment</strong> {{ sale.payment_method }}</p>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="panel-card p-4">
+                        <p><strong>Total</strong> ₹ {{ '%.2f'|format(sale.total_amount) }}</p>
+                        <p><strong>GST</strong> ₹ {{ '%.2f'|format(sale.gst_amount) }}</p>
+                        <p><strong>Discount</strong> ₹ {{ '%.2f'|format(sale.discount) }}</p>
+                        <p><strong>Status</strong> {{ sale.status }}</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="table-responsive mt-4">
+                <table class="table modern-table">
+                    <thead>
+                        <tr>
+                            <th>Product</th>
+                            <th>Qty</th>
+                            <th>Price</th>
+                            <th>Total</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for item in sale.items %}
+                        <tr>
+                            <td>{{ item.product.name }}</td>
+                            <td>{{ item.quantity }}</td>
+                            <td>₹ {{ '%.2f'|format(item.unit_price) }}</td>
+                            <td>₹ {{ '%.2f'|format(item.total_price) }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+</div>
+{% endblock %}

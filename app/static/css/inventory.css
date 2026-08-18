@@ -1,0 +1,28 @@
+.inventory-overview {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: 16px;
+}
+
+.inventory-card {
+    padding: 18px;
+    border-radius: 18px;
+    color: white;
+    box-shadow: var(--shadow);
+}
+
+.inventory-card--accent { background: linear-gradient(135deg, #2563eb, #4f46e5); }
+.inventory-card--blue { background: linear-gradient(135deg, #38bdf8, #0ea5e9); }
+.inventory-card--orange { background: linear-gradient(135deg, #f59e0b, #ea580c); }
+.inventory-card--green { background: linear-gradient(135deg, #10b981, #059669); }
+
+.panel-actions { display: flex; gap: 10px; }
+
+@media (max-width: 980px) {
+    .inventory-overview { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 720px) {
+    .inventory-overview { grid-template-columns: 1fr; }
+}

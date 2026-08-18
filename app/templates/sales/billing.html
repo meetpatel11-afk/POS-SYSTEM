@@ -1,0 +1,133 @@
+{% extends 'base/base.html' %}
+
+{% block title %}Billing | {{ app_name }}{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/billing.css') }}">
+{% endblock %}
+
+{% block body %}
+<div class="app-shell">
+    <aside class="sidebar">
+        <div class="sidebar__header">
+            <div class="brand-mark">Bhavani Seeds</div>
+            <div>
+                <h5>Bhavani Agro</h5>
+                <p>Point of Sale</p>
+            </div>
+        </div>
+
+        <div class="sidebar__search">
+            <i class="bi bi-search"></i>
+            <input type="text" placeholder="Search products">
+        </div>
+
+        <nav class="sidebar__nav">
+            <a href="{{ url_for('dashboard.index') }}" class="nav-link"><i class="bi bi-speedometer2"></i> Dashboard</a>
+            <a href="{{ url_for('sales.billing') }}" class="nav-link active"><i class="bi bi-cash-stack"></i> Billing</a>
+            <a href="{{ url_for('sales.sales_index') }}" class="nav-link"><i class="bi bi-receipt"></i> Sales History</a>
+            <a href="{{ url_for('products.products_index') }}" class="nav-link"><i class="bi bi-box2"></i> Products</a>
+        </nav>
+
+        <div class="sidebar__footer">
+            <div class="user-chip">
+                <i class="bi bi-person-circle"></i>
+                <span>{{ user.full_name }}</span>
+            </div>
+            <a href="{{ url_for('auth.logout') }}" class="btn btn-outline-light btn-sm">Logout</a>
+        </div>
+    </aside>
+
+    <main class="main-panel">
+        <header class="topbar">
+            <div>
+                <h4>Billing</h4>
+                <p>Create invoices with discounts, GST, and payment selection.</p>
+            </div>
+            <div class="topbar__actions">
+                <button class="btn btn-outline-secondary" id="themeToggle"><i class="bi bi-moon-stars"></i> Theme</button>
+            </div>
+        </header>
+
+        <section class="panel-card mt-4 billing-shell">
+            <div class="billing-sidebar">
+                <div class="billing-panel">
+                    <h5>Invoice Settings</h5>
+                    <form id="billingForm" method="post">
+                        <div class="form-group">
+                            <label class="form-label">Customer</label>
+                            <select name="customer_id" class="form-control">
+                                <option value="">Walk-in Customer</option>
+                                {% for customer in customers %}
+                                <option value="{{ customer.id }}">{{ customer.name }} - {{ customer.company or 'Individual' }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Customer Name</label>
+                            <input type="text" name="customer_name" class="form-control" placeholder="Optional for walk-in or custom customer">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Payment Method</label>
+                            <select name="payment_method" class="form-control">
+                                <option value="Cash">Cash</option>
+                                <option value="Card">Card</option>
+                                <option value="UPI">UPI</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Discount</label>
+                            <input type="number" step="0.01" name="discount" class="form-control" value="0">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">GST Rate</label>
+                            <input type="number" step="0.1" name="gst_rate" class="form-control" value="0">
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <div class="billing-main">
+                <div class="panel-card__header">
+                    <h5>POS Cart</h5>
+                    <button type="submit" form="billingForm" class="btn btn-primary">Create Invoice</button>
+                </div>
+                <div class="billing-table-wrapper">
+                    <table class="table modern-table billing-table">
+                        <thead>
+                            <tr>
+                                <th>Product</th>
+                                <th>Price</th>
+                                <th>Qty</th>
+                                <th>Total</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="cartItems">
+                            <tr>
+                                <td colspan="5" class="text-center">Add products from the catalog below.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="products-grid">
+                    {% for product in products %}
+                    <div class="product-card" data-id="{{ product.id }}" data-price="{{ product.mrp }}">
+                        <h6>{{ product.name }}</h6>
+                        <p>{{ product.category }}</p>
+                        <p class="product-price">₹ {{ '%.2f'|format(product.mrp) }}</p>
+                        <button type="button" class="btn btn-outline-secondary btn-sm add-product">Add</button>
+                    </div>
+                    {% endfor %}
+                </div>
+
+            </div>
+        </section>
+    </main>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/billing.js') }}"></script>
+{% endblock %}

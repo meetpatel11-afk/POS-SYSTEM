@@ -1,0 +1,76 @@
+{% extends 'base/base.html' %}
+
+{% block title %}Add Supplier | {{ app_name }}{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/suppliers.css') }}">
+{% endblock %}
+
+{% block body %}
+<div class="app-shell">
+    <aside class="sidebar">
+        <div class="sidebar__header">
+            <div class="brand-mark">Bhavani Seeds</div>
+            <div>
+                <h5>Bhavani Agro</h5>
+                <p>Point of Sale</p>
+            </div>
+        </aside>
+
+    <main class="main-panel">
+        <header class="topbar">
+            <div>
+                <h4>Add Supplier</h4>
+                <p>Capture supplier contact and payment terms.</p>
+            </div>
+            <div class="topbar__actions">
+                <a href="{{ url_for('suppliers.suppliers_index') }}" class="btn btn-outline-secondary"><i class="bi bi-arrow-left"></i> Back</a>
+            </div>
+        </header>
+
+        <section class="panel-card mt-4">
+            <form method="post" class="supplier-form">
+                {{ form.hidden_tag() }}
+                <div class="form-grid">
+                    <div class="form-group">
+                        {{ form.name.label(class='form-label') }}
+                        {{ form.name(class='form-control') }}
+                    </div>
+                    <div class="form-group">
+                        {{ form.phone.label(class='form-label') }}
+                        {{ form.phone(class='form-control') }}
+                    </div>
+                    <div class="form-group">
+                        {{ form.email.label(class='form-label') }}
+                        {{ form.email(class='form-control') }}
+                    </div>
+                    <div class="form-group">
+                        {{ form.company.label(class='form-label') }}
+                        {{ form.company(class='form-control') }}
+                    </div>
+                    <div class="form-group">
+                        {{ form.gst_number.label(class='form-label') }}
+                        {{ form.gst_number(class='form-control') }}
+                    </div>
+                    <div class="form-group">
+                        {{ form.credit_terms.label(class='form-label') }}
+                        {{ form.credit_terms(class='form-control') }}
+                    </div>
+                    <div class="form-group full-width">
+                        {{ form.address.label(class='form-label') }}
+                        {{ form.address(class='form-control', rows='4') }}
+                    </div>
+                </div>
+                <div class="form-actions mt-4">
+                    {{ form.submit(class='btn btn-primary') }}
+                    <a href="{{ url_for('suppliers.suppliers_index') }}" class="btn btn-outline-secondary">Cancel</a>
+                </div>
+            </form>
+        </section>
+    </main>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/suppliers.js') }}"></script>
+{% endblock %}
