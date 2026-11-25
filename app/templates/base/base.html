@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="h-100">
+<html lang="en" class="h-100" data-bs-theme="light">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -18,8 +18,18 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='css/themes.css') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/animations.css') }}">
     {% block extra_css %}{% endblock %}
+    <script>
+        (function () {
+            var theme = localStorage.getItem('pos-theme');
+            if (theme !== 'dark' && theme !== 'light') theme = 'light';
+            var root = document.documentElement;
+            root.setAttribute('data-bs-theme', theme);
+            root.classList.remove('theme-light', 'theme-dark');
+            root.classList.add('theme-' + theme);
+        })();
+    </script>
 </head>
-<body class="theme-light">
+<body>
     <div class="container-fluid mt-3">
         {% with messages = get_flashed_messages(with_categories=true) %}
             {% if messages %}

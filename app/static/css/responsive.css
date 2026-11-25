@@ -1,11 +1,51 @@
-.theme-dark .login-card { background: rgba(17,24,39,0.9); color: white; }
 @media (max-width: 980px) {
-    .dashboard-grid { grid-template-columns: 1fr 1fr; }
-    .content-grid { grid-template-columns: 1fr; }
+    .dashboard-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+    .content-grid,
+    .content-grid.report-tables-grid {
+        grid-template-columns: 1fr;
+    }
 }
+
 @media (max-width: 720px) {
-    .app-shell { flex-direction: column; }
-    .sidebar { width: 100%; }
-    .dashboard-grid { grid-template-columns: 1fr; }
-    .topbar { flex-direction: column; gap: 12px; align-items: flex-start; }
+    .app-shell {
+        flex-direction: column;
+    }
+    .sidebar {
+        width: 100%;
+        min-height: auto;
+        height: auto;
+        position: relative;
+        padding: 16px;
+    }
+    .sidebar__nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 6px;
+    }
+    .nav-link {
+        padding: 8px 12px;
+        font-size: 0.8rem;
+    }
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+    .topbar {
+        flex-direction: column;
+        gap: 12px;
+        align-items: flex-start;
+    }
+    .main-panel {
+        padding: 16px;
+    }
+    .inventory-overview {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .inventory-overview {
+        grid-template-columns: 1fr;
+    }
 }
