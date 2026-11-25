@@ -1,1 +1,39 @@
-.panel-card, .stat-card, .login-card { animation: fadeUp 0.45s ease both; }
+.panel-card,
+.stat-card,
+.login-card {
+    animation: fadeUp 0.45s ease both;
+    border-radius: var(--radius);
+}
+
+.panel-card {
+    background: var(--surface);
+    padding: 24px;
+    box-shadow: var(--shadow);
+    border: 1px solid rgba(0, 0, 0, 0.04);
+}
+
+.theme-dark .panel-card {
+    border-color: rgba(255, 255, 255, 0.06);
+}
+
+.panel-card__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+.panel-card__header h5 {
+    margin: 0;
+    font-weight: 700;
+}
+
+.panel-card__header a {
+    color: var(--primary);
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.panel-card__header a:hover {
+    text-decoration: underline;
+}

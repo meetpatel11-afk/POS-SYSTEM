@@ -1,5 +1,4 @@
-.sales-summary { display: grid; gap: 18px; }
-
-@media (max-width: 720px) {
-    .sales-summary { grid-template-columns: 1fr; }
+.sales-summary {
+    display: grid;
+    gap: 18px;
 }

@@ -1,2 +1,225 @@
-.theme-dark .topbar, .theme-dark .panel-card { background: #111827; color: #f9fafb; }
-.theme-dark .form-control { background: #1f2937; color: white; border-color: #374151; }
+/* ===== Dark Mode Overrides ===== */
+
+/* Topbar & Cards */
+.theme-dark .topbar,
+.theme-dark .panel-card,
+.theme-dark .billing-sidebar,
+.theme-dark .billing-main {
+    background: #111827;
+    color: #f9fafb;
+    border-color: #1f2937;
+}
+
+/* Tables */
+.theme-dark .table,
+.theme-dark .table > :not(caption) > * > * {
+    color: var(--text);
+    background-color: transparent;
+    border-color: #374151;
+}
+.theme-dark .table thead th {
+    background: #1f2937;
+    color: #cbd5e1;
+    border-color: #374151;
+}
+.theme-dark .modern-table tbody tr {
+    background: var(--surface);
+    border-color: #374151;
+}
+.theme-dark .table tbody tr:hover {
+    background: rgba(96, 165, 250, 0.06);
+}
+.theme-dark .table-striped > tbody > tr:nth-of-type(odd) > * {
+    --bs-table-striped-bg: rgba(148, 163, 184, 0.06);
+    --bs-table-striped-color: var(--text);
+    color: var(--text);
+}
+.theme-dark .table-hover > tbody > tr:hover > * {
+    --bs-table-hover-bg: rgba(96, 165, 250, 0.12);
+    --bs-table-hover-color: var(--text);
+    color: var(--text);
+}
+.theme-dark .table-active,
+.theme-dark .table-active > * {
+    --bs-table-active-bg: #1f2937;
+    --bs-table-active-color: var(--text);
+    background: #1f2937;
+    color: var(--text);
+}
+
+/* Forms */
+.theme-dark .form-control,
+.theme-dark .form-select {
+    background: #1f2937;
+    color: #f9fafb;
+    border-color: #374151;
+}
+.theme-dark .form-control:focus,
+.theme-dark .form-select:focus {
+    background: #1f2937;
+    color: #f9fafb;
+    border-color: #60a5fa;
+    box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.2);
+}
+.theme-dark .form-control::placeholder {
+    color: #6b7280;
+}
+.theme-dark .form-label {
+    color: #e5e7eb;
+}
+
+/* Report select */
+.theme-dark .report-select {
+    background: #1f2937;
+    color: #f9fafb;
+    border-color: #374151;
+}
+
+/* Buttons */
+.theme-dark .btn-outline-secondary {
+    border-color: #374151;
+    color: #d1d5db;
+    background: transparent;
+}
+.theme-dark .btn-outline-secondary:hover {
+    background: #1f2937;
+    border-color: #4b5563;
+    color: #f9fafb;
+}
+.theme-dark .btn-outline-light {
+    border-color: #374151;
+    color: #e5e7eb;
+}
+.theme-dark .btn-outline-primary,
+.theme-dark .btn-outline-primary:visited {
+    border-color: #60a5fa;
+    color: #bfdbfe;
+    background: transparent;
+}
+.theme-dark .btn-outline-primary:hover {
+    background: rgba(96, 165, 250, 0.16);
+    border-color: #93c5fd;
+    color: #f9fafb;
+}
+.theme-dark .btn-link {
+    color: var(--primary);
+}
+.theme-dark .btn-link.text-danger {
+    color: #f87171;
+}
+
+/* Billing product cards */
+.theme-dark .product-card {
+    background: #1f2937;
+    color: #e5e7eb;
+    border-color: #374151;
+}
+.theme-dark .product-card .product-price {
+    color: #60a5fa;
+}
+
+/* Inventory cards */
+.theme-dark .inventory-card {
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+}
+
+/* Stat cards - ensure readable text in dark */
+.theme-dark .stat-card {
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+}
+
+/* Alert adjustments */
+.theme-dark .alert-info {
+    background: rgba(96, 165, 250, 0.12);
+    color: #93c5fd;
+    border-color: rgba(96, 165, 250, 0.25);
+}
+.theme-dark .alert-success {
+    background: rgba(16, 185, 129, 0.12);
+    color: #6ee7b7;
+    border-color: rgba(16, 185, 129, 0.25);
+}
+.theme-dark .alert-danger {
+    background: rgba(239, 68, 68, 0.12);
+    color: #fca5a5;
+    border-color: rgba(239, 68, 68, 0.25);
+}
+.theme-dark .alert-warning {
+    background: rgba(245, 158, 11, 0.12);
+    color: #fcd34d;
+    border-color: rgba(245, 158, 11, 0.25);
+}
+
+/* Login card in dark */
+.theme-dark .login-card {
+    background: rgba(17, 24, 39, 0.95);
+    color: #f9fafb;
+}
+
+/* Close button in alerts */
+.theme-dark .btn-close {
+    filter: invert(1);
+}
+
+/* Links in tables */
+.theme-dark .table a,
+.theme-dark .table a:visited {
+    color: var(--primary);
+}
+.theme-dark .table a:hover {
+    color: #93c5fd;
+}
+.theme-dark .table .btn-outline-primary,
+.theme-dark .table .btn-outline-primary:visited {
+    border-color: #60a5fa;
+    color: #bfdbfe;
+    background: transparent;
+}
+.theme-dark .table .btn-outline-primary:hover {
+    background: rgba(96, 165, 250, 0.16);
+    border-color: #93c5fd;
+    color: #f9fafb;
+}
+
+/* Pagination / text helpers */
+.theme-dark .text-muted {
+    color: var(--muted) !important;
+}
+.theme-dark .text-center {
+    color: inherit;
+}
+
+/* Chart card backgrounds */
+.theme-dark .chart-card {
+    background: transparent;
+}
+
+/* Action buttons in dashboard */
+.theme-dark .action-btn {
+    background: rgba(96, 165, 250, 0.16);
+    color: #bfdbfe;
+}
+.theme-dark .action-btn:hover {
+    background: rgba(96, 165, 250, 0.25);
+}
+
+/* Panel card header */
+.theme-dark .panel-card__header {
+    color: #f9fafb;
+}
+.theme-dark .panel-card__header a {
+    color: #60a5fa;
+}
+
+/* Strong / bold text in panels */
+.theme-dark .panel-card strong {
+    color: #f9fafb;
+}
+
+/* Row dividers in sale detail */
+.theme-dark .panel-card p {
+    color: #d1d5db;
+}
+.theme-dark .panel-card p strong {
+    color: #f9fafb;
+}

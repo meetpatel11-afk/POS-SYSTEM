@@ -1,13 +1,15 @@
 document.addEventListener('DOMContentLoaded', () => {
     const cartItems = document.getElementById('cartItems');
     const addButtons = document.querySelectorAll('.add-product');
-    const billingForm = document.getElementById('billingForm');
+    const form = document.getElementById('billingForm') || document.getElementById('purchaseForm');
+
+    if (!cartItems || !form) return;
 
     const itemState = [];
 
     function updateCart() {
         cartItems.innerHTML = '';
-        const existingHiddenInputs = billingForm.querySelectorAll('input[name="items[]"]');
+        const existingHiddenInputs = form.querySelectorAll('input[name="items[]"]');
         existingHiddenInputs.forEach(input => input.remove());
 
         if (!itemState.length) {
@@ -39,7 +41,7 @@ document.addEventListener('DOMContentLoaded', () => {
             hiddenInput.type = 'hidden';
             hiddenInput.name = 'items[]';
             hiddenInput.value = `${item.id}:${item.quantity}`;
-            billingForm.appendChild(hiddenInput);
+            form.appendChild(hiddenInput);
         });
 
         const totalRow = document.createElement('tr');

@@ -1,5 +1,6 @@
 .sidebar {
     width: 280px;
+    min-height: 100vh;
     background: linear-gradient(180deg, #0f172a 0%, #111827 100%);
     color: white;
     padding: 24px 18px;
@@ -7,17 +8,124 @@
     flex-direction: column;
     gap: 20px;
     transition: width 0.3s ease;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
 }
-.sidebar__header { display: flex; align-items: center; gap: 12px; }
-.brand-mark {
-    min-width: 120px; height: 44px; display: grid; place-items: center;
-    border-radius: 12px; background: linear-gradient(135deg, #22c55e, #2563eb);
-    font-weight: 700; font-size: 0.85rem; white-space: nowrap; padding: 0 12px;
+
+.sidebar__header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 8px;
 }
-.sidebar__search { display: flex; align-items: center; gap: 8px; background: rgba(255,255,255,0.10); padding: 10px 12px; border-radius: 10px; }
-.sidebar__search input { background: transparent; border: 0; color: white; width: 100%; outline: none; }
-.sidebar__nav { display: flex; flex-direction: column; gap: 6px; }
-.nav-link { color: #cbd5e1; padding: 10px 12px; border-radius: 10px; display: flex; align-items: center; gap: 10px; transition: all 0.2s ease; }
-.nav-link:hover, .nav-link.active { background: rgba(255,255,255,0.14); color: white; }
-.sidebar__footer { margin-top: auto; }
-.user-chip { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+
+.sidebar__header h5 {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 700;
+    color: #f1f5f9;
+}
+
+.sidebar__header p {
+    margin: 0;
+    font-size: 0.75rem;
+    color: #94a3b8;
+}
+
+.sidebar-logo {
+    width: 56px;
+    height: 56px;
+    object-fit: contain;
+    border-radius: 12px;
+    background: #ffffff;
+    padding: 5px;
+    flex-shrink: 0;
+}
+
+.sidebar__nav {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    flex: 1;
+}
+
+.nav-link {
+    color: #94a3b8;
+    padding: 10px 14px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    transition: all 0.2s ease;
+    font-size: 0.9rem;
+    font-weight: 500;
+    text-decoration: none;
+}
+
+.nav-link i {
+    font-size: 1.1rem;
+    width: 20px;
+    text-align: center;
+    flex-shrink: 0;
+}
+
+.nav-link:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: #e2e8f0;
+}
+
+.nav-link.active {
+    background: rgba(255, 255, 255, 0.15);
+    color: white;
+    font-weight: 600;
+    box-shadow: inset 3px 0 0 #22c55e;
+}
+
+.sidebar__footer {
+    margin-top: auto;
+    padding-top: 16px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.user-chip {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+    padding: 8px 10px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.06);
+}
+
+.user-chip i {
+    font-size: 1.5rem;
+    color: #60a5fa;
+}
+
+.user-chip span {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #e2e8f0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.sidebar__footer .btn {
+    width: 100%;
+    text-align: center;
+}
+
+/* Scrollbar styling */
+.sidebar::-webkit-scrollbar {
+    width: 4px;
+}
+.sidebar::-webkit-scrollbar-track {
+    background: transparent;
+}
+.sidebar::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 4px;
+}

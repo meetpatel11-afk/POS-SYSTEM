@@ -1,4 +1,4 @@
-from datetime import date
+from datetime import date, datetime, time, timedelta
 from flask import Blueprint, render_template
 from flask_login import login_required, current_user
 from app import db
@@ -9,13 +9,19 @@ from app.models.sale import Sale
 dashboard_bp = Blueprint('dashboard', __name__, template_folder='../templates/dashboard')
 
 
+def _local_day_utc_bounds(day: date) -> tuple[datetime, datetime]:
+    offset = datetime.now().astimezone().utcoffset() or timedelta(0)
+    start = datetime.combine(day, time.min) - offset
+    return start, start + timedelta(days=1)
+
+
 @dashboard_bp.route('/')
 @dashboard_bp.route('/dashboard')
 @login_required
 def index():
-    today = date.today().isoformat()
-    today_sales = db.session.query(db.func.coalesce(db.func.sum(Sale.total_amount), 0.0)).filter(db.func.date(Sale.created_at) == today).scalar()
-    today_purchases = db.session.query(db.func.coalesce(db.func.sum(Purchase.total_amount), 0.0)).filter(db.func.date(Purchase.created_at) == today).scalar()
+    day_start, day_end = _local_day_utc_bounds(date.today())
+    today_sales = db.session.query(db.func.coalesce(db.func.sum(Sale.total_amount), 0.0)).filter(Sale.created_at >= day_start, Sale.created_at < day_end).scalar()
+    today_purchases = db.session.query(db.func.coalesce(db.func.sum(Purchase.total_amount), 0.0)).filter(Purchase.created_at >= day_start, Purchase.created_at < day_end).scalar()
     total_sales = db.session.query(db.func.coalesce(db.func.sum(Sale.total_amount), 0.0)).scalar()
     total_purchases = db.session.query(db.func.coalesce(db.func.sum(Purchase.total_amount), 0.0)).scalar()
     inventory_value = db.session.query(db.func.coalesce(db.func.sum(Product.mrp * Product.stock), 0.0)).scalar()

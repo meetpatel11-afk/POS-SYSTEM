@@ -1,0 +1,53 @@
+<aside class="sidebar">
+    <div class="sidebar__header">
+        <img class="sidebar-logo" src="{{ url_for('static', filename='logo/bhavani-seeds.jpg') }}" alt="Bhavani Seeds">
+        <div>
+            <h5>Bhavani Agro</h5>
+            <p>Point of Sale</p>
+        </div>
+    </div>
+
+    <nav class="sidebar__nav">
+        <a href="{{ url_for('dashboard.index') }}" class="nav-link {% if active_page == 'dashboard' %}active{% endif %}">
+            <i class="bi bi-speedometer2"></i> Dashboard
+        </a>
+        <a href="{{ url_for('inventory.inventory_index') }}" class="nav-link {% if active_page == 'inventory' %}active{% endif %}">
+            <i class="bi bi-box-seam"></i> Inventory
+        </a>
+        <a href="{{ url_for('products.products_index') }}" class="nav-link {% if active_page == 'products' %}active{% endif %}">
+            <i class="bi bi-tags"></i> Products
+        </a>
+        <a href="{{ url_for('sales.billing') }}" class="nav-link {% if active_page == 'billing' %}active{% endif %}">
+            <i class="bi bi-cash-stack"></i> Billing
+        </a>
+        <a href="{{ url_for('sales.sales_index') }}" class="nav-link {% if active_page == 'sales' %}active{% endif %}">
+            <i class="bi bi-receipt"></i> Sales
+        </a>
+        <a href="{{ url_for('purchase.purchase_new') }}" class="nav-link {% if active_page == 'purchase_new' %}active{% endif %}">
+            <i class="bi bi-cart-plus"></i> New Purchase
+        </a>
+        <a href="{{ url_for('purchase.purchase_history') }}" class="nav-link {% if active_page == 'purchase_history' %}active{% endif %}">
+            <i class="bi bi-clipboard-data"></i> Purchase History
+        </a>
+        <a href="{{ url_for('customers.customers_index') }}" class="nav-link {% if active_page == 'customers' %}active{% endif %}">
+            <i class="bi bi-people"></i> Customers
+        </a>
+        <a href="{{ url_for('suppliers.suppliers_index') }}" class="nav-link {% if active_page == 'suppliers' %}active{% endif %}">
+            <i class="bi bi-truck"></i> Suppliers
+        </a>
+        <a href="{{ url_for('reports.reports_index') }}" class="nav-link {% if active_page == 'reports' %}active{% endif %}">
+            <i class="bi bi-graph-up"></i> Reports
+        </a>
+        <a href="{{ url_for('settings.settings_index') }}" class="nav-link {% if active_page == 'settings' %}active{% endif %}">
+            <i class="bi bi-gear"></i> Settings
+        </a>
+    </nav>
+
+    <div class="sidebar__footer">
+        <div class="user-chip">
+            <i class="bi bi-person-circle"></i>
+            <span>{{ user.full_name }}</span>
+        </div>
+        <a href="{{ url_for('auth.logout') }}" class="btn btn-outline-light btn-sm">Logout</a>
+    </div>
+</aside>

@@ -7,15 +7,9 @@
 {% endblock %}
 
 {% block body %}
+{% set active_page = 'suppliers' %}
 <div class="app-shell">
-    <aside class="sidebar">
-        <div class="sidebar__header">
-            <div class="brand-mark">Bhavani Seeds</div>
-            <div>
-                <h5>Bhavani Agro</h5>
-                <p>Point of Sale</p>
-            </div>
-        </aside>
+    {% include 'base/sidebar.html' %}
 
     <main class="main-panel">
         <header class="topbar">
